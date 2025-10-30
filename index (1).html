@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saba HOME</title>
+
+<!-- 98.css -->
+<link rel="stylesheet" href="https://unpkg.com/98.css">
+
+<style>
+body {
+  margin: 0;
+  background-color: #008080; /* 単色背景：Windows 98標準色 */
+  font-family: "MS Gothic", "ＭＳ ゴシック", monospace;
+  color: black;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* デスクトップアイコン */
+.icon {
+  width: 70px;
+  text-align: center;
+  color: white;
+  text-shadow: 1px 1px #000;
+  margin: 16px;
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+}
+.icon img {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  display: block;
+  margin: 0 auto 4px auto;
+}
+.icon:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ウィンドウ */
+.window {
+  position: absolute;
+  top: 120px;
+  left: 120px;
+  width: 400px;
+  display: none; /* 初期は非表示 */
+  z-index: 10;
+}
+.window.active {
+  z-index: 100;
+}
+
+/* タスクバー */
+.taskbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  box-shadow: inset 0 -1px #808080;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 時計を右寄せ */
+  padding: 0 8px;
+  font-size: 13px;
+}
+.taskbar-left {
+  display: flex;
+  align-items: center;
+}
+.taskbar button {
+  margin-right: 8px;
+}
+
+/* 時計 */
+.clock {
+  background: #c0c0c0;
+  border: 1px solid #808080;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-family: "MS Gothic", "ＭＳ ゴシック", monospace;
+  box-shadow: inset 1px 1px #fff;
+  min-width: 60px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- デスクトップアイコン -->
+<div class="icon" onclick="openWindow('aboutWin')">
+  <img src="About.png" alt="">
+  <span>About</span>
+</div>
+
+<div class="icon" onclick="window.open('https://sites.google.com/view/icon-server-/%E3%83%9B%E3%83%BC%E3%83%A0', '_blank')">
+  <img src="Icon.png" alt="Example Site">
+  <span>iconServer</span>
+</div>
+
+<!-- About ウィンドウ -->
+<div class="window" id="aboutWin">
+  <div class="title-bar">
+    <div class="title-bar-text">About Saba</div>
+    <div class="title-bar-controls">
+      <button aria-label="Close" onclick="closeWindow('aboutWin')"></button>
+    </div>
+  </div>
+  <div class="window-body">
+    <p>こんにちは、Sabaです。</p>
+    <p>ここは私のホームページ「Saba HOME」です。<br>
+       趣味や制作物、日々の記録などを載せています。</p>
+  </div>
+</div>
+
+<!-- タスクバー -->
+<div class="taskbar">
+  <div class="taskbar-left">
+    <button class="button">スタート</button>
+    <span>Saba HOME</span>
+  </div>
+  <div class="clock" id="clock">00:00</div>
+</div>
+
+<script>
+function openWindow(id) {
+  document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
+  const win = document.getElementById(id);
+  win.style.display = 'block';
+  win.classList.add('active');
+}
+function closeWindow(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+/* 時計を更新する関数 */
+function updateClock() {
+  const now = new Date();
+  const hours = now.getHours().toString().padStart(2, '0');
+  const minutes = now.getMinutes().toString().padStart(2, '0');
+  document.getElementById('clock').textContent = `${hours}:${minutes}`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
